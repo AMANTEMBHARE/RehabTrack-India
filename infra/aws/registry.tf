@@ -42,6 +42,12 @@ variable "github_repository" {
   }
 }
 
+variable "github_oidc_subject" {
+  type        = string
+  default     = null
+  description = "Exact GitHub OIDC subject for repositories using immutable owner and repository IDs."
+}
+
 variable "github_oidc_provider_arn" {
   type        = string
   default     = ""
@@ -73,7 +79,7 @@ resource "aws_iam_role" "publisher" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repository}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = coalesce(var.github_oidc_subject, "repo:${var.github_repository}:ref:refs/heads/main")
         }
       }
     }]
