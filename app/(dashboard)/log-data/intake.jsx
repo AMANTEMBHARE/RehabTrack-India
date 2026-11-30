@@ -429,7 +429,7 @@ function IntakeForm({ account, blank, organizationName, facilities = [] }) {
             {pending && <button type="button" className="continue-button start-over" disabled={busy} onClick={() => {
               if (!window.confirm('Start a new report? This clears the saved attempt from this browser. Any submitted report will stay in Submissions.')) return;
               localStorage.removeItem(key);
-              location.replace('?account=' + encodeURIComponent(account) + '&blank=1');
+              location.replace('?account=' + encodeURIComponent(account));
             }}>Start a new submission</button>}
             <span className="sr-only" role="status">{busy ? 'Submitting your report' : ''}</span>
           </div>
