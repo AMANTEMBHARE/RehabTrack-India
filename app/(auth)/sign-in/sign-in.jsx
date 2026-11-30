@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { LuBuilding2, LuShield } from 'react-icons/lu';
 import Login from './login.jsx';
 import DevelopmentPicker from './development-picker.jsx';
-import { developmentLoginEnabled } from '../../../lib/server/development-login.js';
+import { developmentLoginEnabled, judgeDemoEnabled } from '../../../lib/server/development-login.js';
 
 export default function SignIn({ id }) {
   const invitePage = Boolean(id);
@@ -15,7 +15,8 @@ export default function SignIn({ id }) {
       <div className="shell dashboard-content">
         <Login inviteId={invitePage ? id : undefined} configured={authConfigured} />
         {showDevelopmentPicker && <section id="signin" aria-labelledby="signin-heading">
-        <div className="view-heading"><h2 id="signin-heading">Development Picker</h2></div>
+        <div className="view-heading"><h2 id="signin-heading">{judgeDemoEnabled() ? 'Judge demo accounts' : 'Development Picker'}</h2></div>
+        {judgeDemoEnabled() && <p>Explore the app with sample data using one of these accounts.</p>}
         {oneClick ? <DevelopmentPicker /> : <div className="signin-grid">
           {[
             ['org-1', 'Org 1', LuBuilding2, ''],

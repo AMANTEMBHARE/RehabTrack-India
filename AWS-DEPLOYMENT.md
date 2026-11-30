@@ -100,7 +100,7 @@ npm.cmd run db:migrate
 npm.cmd run db:auth-setup
 ~~~
 
-For an empty synthetic database, optionally run node --env-file=.env.local lib/scripts/seed-demo-data.mjs once. Then sign in as the demo staff account, open **Organizations**, and create a demo organization with an admin invitation. Accept that invitation in a separate browser session using the invited demo email. The new organization admin can submit reports. The local pilot account picker is disabled on the public HTTPS URL.
+For an empty synthetic database, optionally run node --env-file=.env.local lib/scripts/seed-demo-data.mjs once. Then sign in as the demo staff account, open **Organizations**, and create a demo organization with an admin invitation. Accept that invitation in a separate browser session using the invited demo email. The new organization admin can submit reports. For a synthetic-only judging deployment with the three pilot accounts already configured, add TPW_ENABLE_JUDGE_DEMO=true and AUTH_PILOT_PASSWORD to the AWS secret and replace the app instances so they reread it. Remove the flag and replace the instances again to disable judge access.
 
 ## 5. Verify, submit, and tear down
 

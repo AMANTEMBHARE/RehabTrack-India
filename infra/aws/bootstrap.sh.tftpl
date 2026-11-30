@@ -14,7 +14,11 @@ aws secretsmanager get-secret-value --region '${region}' --secret-id '${secret_a
   python3 -c '
 import json, sys
 secret = json.load(sys.stdin)
-for key in ("DATABASE_URL", "BETTER_AUTH_SECRET"):
+keys = ["DATABASE_URL", "BETTER_AUTH_SECRET"]
+if secret.get("TPW_ENABLE_JUDGE_DEMO") == "true":
+    print("TPW_ENABLE_JUDGE_DEMO=true")
+    keys.append("AUTH_PILOT_PASSWORD")
+for key in keys:
     value = secret[key]
     if not isinstance(value, str) or not value or "\n" in value or "\r" in value:
         raise ValueError("Expected a single-line value for " + key)
