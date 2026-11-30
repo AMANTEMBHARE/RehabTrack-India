@@ -100,7 +100,7 @@ resource "aws_iam_role_policy" "publisher" {
         Effect = "Allow"
         Action = [
           "ecr:BatchCheckLayerAvailability", "ecr:InitiateLayerUpload",
-          "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage", "ecr:DescribeImages"
+          "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage", "ecr:BatchGetImage", "ecr:DescribeImages"
         ]
         Resource = aws_ecr_repository.app.arn
       }
