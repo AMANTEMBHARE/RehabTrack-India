@@ -13,7 +13,7 @@ Install dependencies with `npm ci`, configure the environment variables document
 - `app/` contains the Next.js workspace and API routes.
 - `lib/server/` contains reporting access, validation, and database queries.
 - `public/` holds the directly served stylesheets, fonts, images, and report PDFs. Edit these files directly.
-- The app runs on Vercel and uses Postgres for reporting data and Better Auth for sign-in.
+- The hackathon prototype runs on AWS and uses Neon PostgreSQL for reporting data and Better Auth for sign-in. [Open the live judge demo](https://d2c2knbm2c7ny.cloudfront.net/sign-in/).
 
 Run `npm run build` to check the production build and `npm run test:neon` to check submission validation. The browser smoke test runs with `npm run test:browser` against a running app and uses mocked reporting requests.
 
