@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+dnf install -y docker
+systemctl enable --now docker
+
+aws ecr get-login-password --region '${region}' | docker login --username AWS --password-stdin '${registry}'
+docker pull '${image}'
+docker logout '${registry}'
+
+env_file=$(mktemp)
+trap 'rm -f "$env_file"' EXIT
+aws secretsmanager get-secret-value --region '${region}' --secret-id '${secret_arn}' --query SecretString --output text |
+  python3 -c '
+import json, sys
+secret = json.load(sys.stdin)
+for key in ("DATABASE_URL", "BETTER_AUTH_SECRET"):
+    value = secret[key]
+    if not isinstance(value, str) or not value or "\n" in value or "\r" in value:
+        raise ValueError("Expected a single-line value for " + key)
+    print(key + "=" + value)
+' > "$env_file"
+
+docker run -d --name rehabtrack --restart unless-stopped --publish 3000:3000 \
+  --log-driver=awslogs --log-opt awslogs-region='${region}' --log-opt awslogs-group='${log_group}' \
+  --env-file "$env_file" --env BETTER_AUTH_URL='${public_url}' --env DEMO_MODE=true '${image}'
