@@ -1,6 +1,17 @@
-# RehabTrack data collection tool
+# RehabTrack India
 
-Member organizations use this app to report quarterly program activity by facility and yard. TPW staff can review submissions and see collective totals.
+Open live AWS prototype
+
+https://d2c2knbm2c7ny.cloudfront.net/
+
+In a fresh browser window, choose a button under Judge demo accounts to explore the synthetic
+data.
+
+Org 1 Admin can submit a synthetic quarterly report through Log data.
+Org 1 Member can explore organization reporting views.
+TPW Staff can review the combined dashboard and quarterly submissions.
+
+Member organizations use this app to report quarterly program activity by facility and yard. Staff can review submissions and see collective totals.
 
 ## Run locally
 
