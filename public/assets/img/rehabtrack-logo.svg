@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150">
+  <g fill="#14251b" font-family="Arial, sans-serif" font-weight="900">
+    <text x="4" y="81" font-size="35" textLength="209" lengthAdjust="spacingAndGlyphs">REHABTRACK</text>
+    <text x="5" y="116" font-size="21" letter-spacing="6">INDIA</text>
+  </g>
+  <path fill="#eea347" d="M224 79a30 30 0 0 1 60 0Z"/>
+  <path fill="none" stroke="#eea347" stroke-width="5" stroke-linecap="round" d="M254 38V24m-21 19-7-12m49 12 7-12m-62 25-12-7m79 7 9-6"/>
+  <path fill="#418353" d="M255 84c-7 6-17 8-17 13 0 4 11 5 21 7 16 3 22 8 18 15-4 7-17 14-27 19h-40c16-9 40-15 43-21 2-3-6-6-15-8-12-3-20-6-17-12 4-7 24-8 34-13Z"/>
+</svg>
