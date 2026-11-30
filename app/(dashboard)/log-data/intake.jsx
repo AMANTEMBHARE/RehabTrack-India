@@ -194,6 +194,9 @@ function IntakeForm({ account, blank, organizationName, facilities = [] }) {
         setPending(null);
         throw new Error(result.error);
       }
+      if (response.status === 409) {
+        throw new Error(result.error || 'This submission could not be accepted. Check your submission history before starting again.');
+      }
       if (!response.ok || result.id !== attempt.id) throw new Error('Could not confirm the submission. Retry to check the same attempt.');
       setReceipt(result.id);
       goToStep('done');
@@ -423,6 +426,11 @@ function IntakeForm({ account, blank, organizationName, facilities = [] }) {
             <button type="button" id="finish-form" className="continue-button" disabled={busy || !!editing || !programs.length || programs.some(program => !program.status || !program.sites.length)} onClick={submit}>
               {busy ? <><span className="submit-spinner" aria-hidden="true" />Submitting…</> : pending ? 'Retry submission' : 'Finish and submit'}
             </button>
+            {pending && <button type="button" className="continue-button start-over" disabled={busy} onClick={() => {
+              if (!window.confirm('Start a new report? This clears the saved attempt from this browser. Any submitted report will stay in Submissions.')) return;
+              localStorage.removeItem(key);
+              location.replace('?account=' + encodeURIComponent(account) + '&blank=1');
+            }}>Start a new submission</button>}
             <span className="sr-only" role="status">{busy ? 'Submitting your report' : ''}</span>
           </div>
         </section></div>
