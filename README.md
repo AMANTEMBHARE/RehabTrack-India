@@ -1,15 +1,6 @@
 # RehabTrack India
 
-Open live AWS prototype
-
-https://d2c2knbm2c7ny.cloudfront.net/
-
-In a fresh browser window, choose a button under Judge demo accounts to explore the synthetic
-data.
-
-Org 1 Admin can submit a synthetic quarterly report through Log data.
-Org 1 Member can explore organization reporting views.
-TPW Staff can review the combined dashboard and quarterly submissions.
+The personal project is live on [Vercel](https://rehabtrack-india.vercel.app/). The reporting workspace requires an account.
 
 Member organizations use this app to report quarterly program activity by facility and yard. Staff can review submissions and see collective totals.
 
@@ -24,8 +15,8 @@ Install dependencies with `npm ci`, configure the environment variables document
 - `app/` contains the Next.js workspace and API routes.
 - `lib/server/` contains reporting access, validation, and database queries.
 - `public/` holds the directly served stylesheets, fonts, images, and report PDFs. Edit these files directly.
-- The hackathon prototype runs on AWS and uses Neon PostgreSQL for reporting data and Better Auth for sign-in. [Open the live judge demo](https://d2c2knbm2c7ny.cloudfront.net/sign-in/).
+- The hosted app uses Vercel for Next.js, Neon PostgreSQL for reporting data, and Better Auth for sign-in.
 
 Run `npm run build` to check the production build and `npm run test:neon` to check submission validation. The browser smoke test runs with `npm run test:browser` against a running app and uses mocked reporting requests.
 
-See the [AWS deployment runbook](AWS-DEPLOYMENT.md) to publish a synthetic-data demo.
+See the [architecture guide](architecture.md) for a walkthrough of the code and database. The [AWS deployment runbook](AWS-DEPLOYMENT.md) documents the original hackathon setup.
